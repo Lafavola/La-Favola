@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>حاسبة تصميم العطور</title>
+<style>
+    body {
+        background-image: url('https://mrkzgulfup.com/uploads/176447279789971.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+        font-family: Arial, sans-serif;
+    }
+
+    .header {
+        background-image: url('https://up6.cc/2025/10/176443216658631.png');
+        width: 900px;
+        height: 260px;
+        margin: 0 auto 20px auto;
+        background-size: cover;
+        background-position: center;
+        text-align: center;
+        color: white;
+        font-size: 28px;
+        font-weight: bold;
+        line-height: 250px;
+        border-radius: 10px;
+    }
+
+    .footer {
+        background-image: url('https://mrkzgulfup.com/uploads/176447307216031.png');
+        width: 900px;
+        height: 200px;
+        margin: 30px auto 0 auto;
+        background-size: cover;
+        background-position: center;
+        text-align: center;
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+        border-radius: 10px;
+        line-height: 160px;
+    }
+
+    .page {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 25px 35px;
+        border-radius: 14px;
+        width: 90%;
+        max-width: 900px;
+        margin: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: white;
+    }
+
+    table th, table td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+        background: white;
+    }
+
+    table th {
+        background: #eee;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    input, select {
+        width: 95%;
+        padding: 6px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        text-align: center;
+        direction: ltr;
+    }
+
+    .mlInput { text-align: left; }
+    .percentInput { text-align: center; }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        background: #000;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        margin-top: 15px;
+    }
+
+    #resultsBox {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: inset 0 0 8px rgba(0,0,0,0.08);
+        margin-top: 25px;
+        text-align: center;
+        direction: ltr;
+    }
+
+    .totals {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    .ticker {
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        margin: 15px 0;
+        direction: ltr;
+    }
+
+    .ticker-text {
+        display: inline-block;
+        font-size: 26px;
+        font-weight: bold;
+        animation: slide 33s linear infinite;
+        animation-play-state: running;
+        white-space: nowrap;
+        padding-left: 100%;
+    }
+
+    .ticker-text:hover {
+        animation-play-state: paused;
+    }
+
+    @keyframes slide {
+        0% { transform: translateX(-150%); }
+        100% { transform: translateX(150%); }
+    }
+
+    /* toolbar styles */
+    .toolbar { display:flex; justify-content:space-around; flex-wrap:wrap; gap:10px; padding:12px; background:#f8f8f8; border-radius:10px; border:1px solid #ddd; }
+    .toolbar .tool { text-align:center; cursor:pointer; width:60px; }
+    .toolbar .tool .icon { font-size:24px; }
+    .toolbar .tool .label { font-size:12px; }
+
+    /* modal common */
+    .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:1000; }
+    .modal.active { display:flex; }
+    .modal .card { background:#fff; border-radius:10px; padding:20px; max-width:500px; width:90%; max-height:80vh; overflow:auto; }
+    .btn-primary { padding:6px 12px; border:none; background:#333;color:#fff; border-radius:6px; cursor:pointer; }
+    .btn-ghost { padding:6px 12px; border:1px solid #333; background:#fff;color:#333; border-radius:6px; cursor:pointer; }
+    .notes-list { margin-top:8px; }
+    .notes-list .note { display:flex; justify-content:space-between; margin:4px 0; padding:4px 8px; border:1px solid #ccc; border-radius:6px; }
+    .c-low { background:#ffeaea !important; }
+    .c-mid { background:#fff5e0 !important; }
+    .c-high { background:#e0ffe0 !important; }
+    .dark { background:#222; color:#eee; }
+    .dark .toolbar { background:#333; border-color:#555; }
+    .dark .modal .card { background:#444; color:#eee; }
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+
+
+
+
+
+
+
+<div class="page">
+    <div class="header">..</div>
+
+
+
+
+
+
+
+
+    <div class="ticker">
+        <span class="ticker-text" id="tickerText">
+            <span style='color:#FFB3BA;'>بسم</span>
+            <span style='color:#BAE1FF;'>الله</span>
+            <span style='color:#BFFCC6;'>الرحمن</span>
+            <span style='color:#FFE5A3;'>الرحيم</span>
+        </span>
+    </div>
+
+    <h2 style="text-align:center;">إدخال 50 مكوّن مع المل والنسب</h2>
+    <p style="text-align:center; font-size:14px; color:#555;">اختر حجم الدفعة ونوع العطر وسيتم حساب الكميات تلقائياً.</p>
+
+    <label style="font-weight:bold; display:block; text-align:center; margin:10px auto;">حجم الدفعة (ml):</label>
+    <input type="number" id="batchSize" value="2000" style="width:200px; display:block; margin:10px auto;" oninput="recalculateAll()">
+
+    <label style="font-weight:bold; display:block; text-align:center; margin:10px auto;">نوع العطر:</label>
+    <select id="perfumeType" style="width:220px; display:block; margin:10px auto 20px auto;" onchange="recalculateAll()">
+        <option value="Parfum">Perfume (15-30% زيوت عطريّة)</option>
+        <option value="EDP">Eau de Parfum (10-20% زيوت عطريّة)</option>
+        <option value="EDT">Eau de Toilette (5-15% زيوت عطريّة)</option>
+        <option value="EDC">Eau de Cologne (3-8% زيوت عطريّة)</option>
+    </select>
+
+    <table>
+        <tr>
+            <th>المكوّن</th>
+            <th>المل</th>
+            <th>النسبة %</th>
+        </tr>
+        <tbody id="inputs"></tbody>
+    </table>
+
+<!-- TOOLBAR + MODALS -->
+<div class="toolbar" role="toolbar" aria-label="شريط أدوات">
+  <div class="tool" onclick="saveFormula()"><div class="icon">💾</div><div class="label">حفظ</div></div>
+  <div class="tool" onclick="loadFormula()"><div class="icon">📂</div><div class="label">تحميل</div></div>
+  <div class="tool" onclick="openNotes()"><div class="icon">📚</div><div class="label">النوتات</div></div>
+  <div class="tool" onclick="toggleColoring()"><div class="icon">🖍️</div><div class="label">تلوين</div></div>
+  <div class="tool" onclick="openSearchNotes()"><div class="icon">🔍</div><div class="label">بحث</div></div>
+  <div class="tool" onclick="sortByPercent()"><div class="icon">📊</div><div class="label">فرز</div></div>
+  <div class="tool" onclick="openCostModal()"><div class="icon">💰</div><div class="label">تكلفة</div></div>
+  <div class="tool" onclick="toggleDark()"><div class="icon">🌙</div><div class="label">ليلي</div></div>
+  <div class="tool" onclick="downloadFullPDF()"><div class="icon">📄</div><div class="label">حفظ PDF</div></div>
+</div>
+
+<!-- notes modal -->
+<div id="notesModal" class="modal">
+  <div class="card">
+    <h3>مكتبة النوتات</h3>
+    <p>اضغط على أي نوت لإضافتها للصف التالي الفارغ.</p>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <input id="newNoteInput" placeholder="نوت جديدة" style="flex:1;padding:8px;border-radius:8px;border:1px solid #ccc">
+      <button class="btn-primary" onclick="addCustomNote()">أضف</button>
+      <button class="btn-ghost" onclick="closeNotes()">إغلاق</button>
+    </div>
+    <div class="notes-list" id="notesList" style="max-height:300px; overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- search-notes modal -->
+<div id="searchNotesModal" class="modal">
+  <div class="card">
+    <h3>بحث في النوتات</h3>
+    <input id="searchNotesInput" placeholder="اكتب للكشف عن نوت" style="width:100%;padding:8px;border-radius:8px;border:1px solid #ccc" oninput="filterNotesList()">
+    <div class="notes-list" id="searchNotesList" style="margin-top:8px; max-height:300px; overflow-y:auto;"></div>
+    <div style="margin-top:8px;text-align:right"><button class="btn-ghost" onclick="closeSearchNotes()">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- cost modal -->
+<div id="costModal" class="modal">
+  <div class="card">
+    <h3>حساب التكلفة البسيط</h3>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <input id="defaultPrice" placeholder="السعر الافتراضي لكل ml" style="flex:1;padding:8px;border-radius:8px;border:1px solid #ccc">
+      <button class="btn-primary" onclick="calculateCostFromModal()">احسب</button>
+      <button class="btn-ghost" onclick="closeCostModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div id="resultsBox"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="footer"> . </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+let container = document.getElementById("inputs");
+for (let i = 1; i <= 50; i++) {
+    container.innerHTML += `
+        <tr>
+            <td><input id="name${i}" placeholder="المكوّن ${i}"></td>
+            <td><input id="ml${i}" class='mlInput' type="number" placeholder="ml" oninput="mlToPercent(${i})"></td>
+            <td><input id="percent${i}" class='percentInput' type="number" placeholder="%" oninput="percentToMl(${i})"></td>
+        </tr>
+    `;
+}
+
+// --- INIT NOTES ---
+let notes = JSON.parse(localStorage.getItem('saved_notes') || '["أمبروكسان","بنزوين","فانيلا","لابدانوم","مسك","سندرود","هيل","قرفة","خزامى","برغموت"]');
+
+// --- MODALS ---
+function openNotes(){ renderNotes(); document.getElementById('notesModal').classList.add('active'); }
+function closeNotes(){ document.getElementById('notesModal').classList.remove('active'); }
+function openSearchNotes(){ document.getElementById('searchNotesModal').classList.add('active'); renderSearchNotes(''); }
+function closeSearchNotes(){ document.getElementById('searchNotesModal').classList.remove('active'); }
+function openCostModal(){ document.getElementById('costModal').classList.add('active'); }
+function closeCostModal(){ document.getElementById('costModal').classList.remove('active'); }
+
+// --- NOTES FUNCTIONS ---
+function saveNotes(){ localStorage.setItem('saved_notes', JSON.stringify(notes)); }
+function renderNotes(){ 
+    const el=document.getElementById('notesList'); 
+    el.innerHTML=''; 
+    notes.forEach((n,i)=>{ 
+        const d=document.createElement('div'); 
+        d.className='note'; 
+        d.innerHTML=`<div>${n}</div>
+        <div>
+        <button class='btn-primary' onclick="insertNote('${escapeHtml(n)}')">أضف</button>
+        <button class='btn-ghost' onclick="deleteNote(${i})">حذف</button>
+        </div>`; 
+        el.appendChild(d); 
+    }); 
+}
+function renderSearchNotes(q=''){ 
+    const el=document.getElementById('searchNotesList'); 
+    el.innerHTML=''; 
+    notes.filter(n=>n.includes(q)).forEach((n,i)=>{ 
+        const d=document.createElement('div'); 
+        d.className='note'; 
+        d.innerHTML=`<div>${n}</div>
+        <div>
+        <button class='btn-primary' onclick="insertNote('${escapeHtml(n)}')">أضف</button>
+        </div>`; 
+        el.appendChild(d); 
+    }); 
+}
+function filterNotesList(){ renderSearchNotes(document.getElementById('searchNotesInput').value); }
+function addCustomNote(){ 
+    const v=document.getElementById('newNoteInput').value.trim(); 
+    if(!v) return alert('أكتب نوت'); 
+    notes.unshift(v); 
+    document.getElementById('newNoteInput').value=''; 
+    saveNotes(); renderNotes(); 
+}
+function insertNote(name){ 
+    for(let i=1;i<=50;i++){ 
+        const el=document.getElementById('name'+i); 
+        if(!el.value.trim()){ el.value=name; return closeNotes(); } 
+    } 
+    alert('ما فيه خانة فاضية'); 
+}
+function deleteNote(i){ 
+    if(confirm('هل تريد حذف هذه النوتة؟')){ 
+        notes.splice(i,1); 
+        saveNotes(); 
+        renderNotes(); 
+    } 
+}
+function escapeHtml(s){ return (''+s).replace(/'/g,"\'"); }
+
+// --- FORMULA SAVE/LOAD ---
+function saveFormula(){ 
+    const rows=[]; 
+    for(let i=1;i<=50;i++){ 
+        rows.push({name:document.getElementById('name'+i).value, ml:document.getElementById('ml'+i).value, percent:document.getElementById('percent'+i).value}); 
+    } 
+    localStorage.setItem('perfume_formula_v1', JSON.stringify(rows)); 
+    alert('تم حفظ التوليفة ✔️'); 
+}
+function loadFormula(){ 
+    const raw=localStorage.getItem('perfume_formula_v1'); 
+    if(!raw) return alert('ما فيه توليفة محفوظة'); 
+    const rows=JSON.parse(raw); 
+    rows.forEach((r,i)=>{ 
+        if(document.getElementById('name'+(i+1))){ 
+            document.getElementById('name'+(i+1)).value=r.name; 
+            document.getElementById('ml'+(i+1)).value=r.ml; 
+            document.getElementById('percent'+(i+1)).value=r.percent; 
+        } 
+    }); 
+    alert('تم تحميل التوليفة ✔️'); 
+}
+
+// --- COLORING ---
+let coloringOn=false;
+function toggleColoring(){ coloringOn=!coloringOn; applyColoring(); alert('تم ' + (coloringOn?'تفعيل':'إيقاف') + ' التلوين'); }
+function applyColoring(){ 
+    for(let i=1;i<=50;i++){ 
+        const row=document.getElementById('name'+i).closest('tr'); 
+        const p=parseFloat(document.getElementById('percent'+i).value)||0; 
+        row.classList.remove('c-low','c-mid','c-high'); 
+        if(!coloringOn){ row.style.background=''; continue; } 
+        if(p<=5) row.classList.add('c-low'); 
+        else if(p<=20) row.classList.add('c-mid'); 
+        else row.classList.add('c-high'); 
+    } 
+}
+
+// --- SORT ---
+function sortByPercent(){ 
+    const tbody=document.getElementById('inputs'); 
+    const rows=[...tbody.querySelectorAll('tr')]; 
+    rows.sort((a,b)=>parseFloat(b.querySelector('.percent').value||0)-parseFloat(a.querySelector('.percent').value||0)); 
+    rows.forEach(r=>tbody.appendChild(r)); 
+    alert('تم الفرز تنازليًا'); 
+}
+
+// --- COST ---
+function calculateCostFromModal(){ 
+    const price=parseFloat(document.getElementById('defaultPrice').value)||0; 
+    let total=0; 
+    for(let i=1;i<=50;i++){ 
+        total += (parseFloat(document.getElementById('ml'+i).value)||0) * price; 
+    } 
+    alert('التكلفة التقديرية: '+total.toFixed(2)); 
+    closeCostModal(); 
+}
+
+// --- DARK MODE ---
+function toggleDark(){ document.body.classList.toggle('dark'); }
+
+// --- PDF ---
+function downloadFullPDF(){ html2pdf().from(document.querySelector('.page')).set({filename:'Perfume_Page.pdf',html2canvas:{scale:1}}).save(); }
+
+// --- PERFUME CALC ---
+function getPerfumePercent(){
+    let type = document.getElementById('perfumeType').value;
+    switch(type){
+        case 'Parfum': return 25;
+        case 'EDP': return 15;
+        case 'EDT': return 10;
+        case 'EDC': return 5;
+        default: return 15;
+    }
+}
+
+function recalculateAll(){
+    let totalML = parseFloat(document.getElementById("batchSize").value);
+    let perfumePercent = getPerfumePercent();
+    let alcoholPercent = 100 - perfumePercent - 2;
+    let fixativePercent = 2;
+    let alcoholML = (alcoholPercent/100)*totalML;
+    let fixativeML = (fixativePercent/100)*totalML;
+    let remainingML = totalML - alcoholML - fixativeML;
+
+    for(let i=1;i<=50;i++){
+        let percent = parseFloat(document.getElementById(`percent${i}`).value);
+        let ml = parseFloat(document.getElementById(`ml${i}`).value);
+        if(!isNaN(percent) && (isNaN(ml) || ml===0)){
+            document.getElementById(`ml${i}`).value = ((percent/100)*remainingML).toFixed(2);
+        } else if(!isNaN(ml) && (isNaN(percent) || percent===0)){
+            document.getElementById(`percent${i}`).value = ((ml/remainingML)*100).toFixed(2);
+        }
+    }
+
+    let output = `<h3>نتائج الكميات لدفعة ${totalML} ml (${document.getElementById('perfumeType').value})</h3>`;
+    output += `كحول: ${alcoholML.toFixed(2)} ml<br>`;
+    output += `مثبت: ${fixativeML.toFixed(2)} ml<br>`;
+    output += `زيوت عطريّة: ${remainingML.toFixed(2)} ml<br>`;
+
+    let totalPercent = 0;
+    for(let i=1;i<=50;i++){
+        let p = parseFloat(document.getElementById(`percent${i}`).value);
+        if(!isNaN(p)) totalPercent += p;
+    }
+    output += `<div class='totals'>مجموع النسب: ${totalPercent.toFixed(2)}%</div>`;
+    document.getElementById('resultsBox').innerHTML = output;
+}
+
+function percentToMl(i){
+    let totalML = parseFloat(document.getElementById("batchSize").value);
+    let perfumePercent = getPerfumePercent();
+    let remainingML = totalML - ((100 - perfumePercent - 2)/100)*totalML - (2/100)*totalML;
+    let percent = parseFloat(document.getElementById(`percent${i}`).value);
+    if(!isNaN(percent)){
+        document.getElementById(`ml${i}`).value = ((percent/100)*remainingML).toFixed(2);
+    }
+    recalculateAll();
+}
+
+function mlToPercent(i){
+    let totalML = parseFloat(document.getElementById("batchSize").value);
+    let perfumePercent = getPerfumePercent();
+    let remainingML = totalML - ((100 - perfumePercent - 2)/100)*totalML - (2/100)*totalML;
+    let ml = parseFloat(document.getElementById(`ml${i}`).value);
+    if(!isNaN(ml)){
+        document.getElementById(`percent${i}`).value = ((ml/remainingML)*100).toFixed(2);
+    }
+    recalculateAll();
+}
+</script>
+</body>
+</html>
